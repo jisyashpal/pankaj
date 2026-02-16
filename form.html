@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>html forms</title>
+    <link rel="stylesheet" href="./css/form.css">
+</head>
+
+<body>
+
+    <section class="forms">
+        <div class="form-container">
+            <h2>Student Form</h2>
+
+            <form action="action_page.php" method="post">
+
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" name="name" id="name" placeholder="Name"
+                        readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="fathername">Father Name</label>
+                    <input type="text" name="fathername" id="fathername" placeholder="Father Name" value="yashpal" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="class">Class</label>
+                
+                    <input type="text" name="class" id="class" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">phone</label>
+                    <input type="text"name="phone" id="phone" value="+91 " >
+                </div>
+
+                <div class="form-group">
+                    <label for="rollno">Roll No</label>
+                    <input type="text" name="rollno" id="rollno">
+                </div>
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" name="username" id="username">
+                </div>
+                <div class="form-group">
+                    <label for="course">Select Option</label>
+                    <select name="course" id="course">
+                        <option value="">Select</option>
+                        <option value="option1" disabled>Option 1</option>
+                        <option value="option2">Option 2</option>
+                        <option value="option3">Option 3</option>
+                    </select>
+                </div>
+
+                <input type="submit" value="Submit">
+
+            </form>
+        </div>
+    </section>
+
+    <script>
+        const inputField = document.getElementById('fathername');
+        inputField.addEventListener('input', function () {
+            this.value = this.value.toUpperCase();
+        });
+    </script>
+</body>
+
+</html>
