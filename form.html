@@ -6,35 +6,56 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>html forms</title>
     <link rel="stylesheet" href="./css/form.css">
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+        .red  #name {
+            background-color:#98db7c;
+        }
+        
+    </style>
 </head>
 
 <body>
 
     <section class="forms">
         <div class="form-container">
-            <h2>Student Form</h2>
-
-            <form action="action_page.php" method="post">
+            <h2>S<span style="color: red;">t</span>udent Form</h2>
+            <form class="red" id="red" action="action_page.php" method="post">
 
                 <div class="form-group">
                     <label for="name">Name</label>
-                    <input type="text" name="name" id="name" placeholder="Name"
-                        readonly>
+                    <input type="text" name="name" id="name" placeholder="Name" readonly>
                 </div>
 
                 <div class="form-group">
                     <label for="fathername">Father Name</label>
-                    <input type="text" name="fathername" id="fathername" placeholder="Father Name" value="yashpal" required>
+                    <input type="text" name="fathername" id="fathername" placeholder="Father Name" value="yashpal"
+                        required>
                 </div>
 
                 <div class="form-group">
                     <label for="class">Class</label>
-                
+
                     <input type="text" name="class" id="class" required>
                 </div>
                 <div class="form-group">
                     <label for="phone">phone</label>
-                    <input type="text"name="phone" id="phone" value="+91 " >
+                    <div class="row justify-content-center align-items-center g-2">
+                        <div class="col-md-4">
+                            <select name="country_code" id="country_code">
+                                <option value="+92">+92</option>
+                                <option value="+1">+1</option>
+                                <option value="+44">+44</option>
+                                <option value="+91">+91</option>
+                            </select>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="text" name="phone" id="phone" placeholder="Phone Number" required>
+                        </div>
+                    </div>
+
                 </div>
 
                 <div class="form-group">
@@ -61,12 +82,17 @@
             </form>
         </div>
     </section>
-
+    <script src="./js/bootstrap.js"></script>
     <script>
         const inputField = document.getElementById('fathername');
+        setTimeout(() => {
+            inputField.removeAttribute('readonly');
+            inputField.value = inputField.value.toUpperCase();
+            console.log('okk');
+        }, 3000);
         inputField.addEventListener('input', function () {
-            this.value = this.value.toUpperCase();
         });
+
     </script>
 </body>
 

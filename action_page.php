@@ -6,9 +6,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if ($name == "pankaj") {
         echo "Name is pankaj.<br>";
-
     } else {
-        echo "Name kuch or  hai  === " . $name . "<br>";
-        echo "header('Location: index.html')";
+        echo "<script>
+            alert('Name kuch or hai === $name');
+            window.location.href = 'index.html';
+          </script>";
+        exit();
     }
 }
+?>
